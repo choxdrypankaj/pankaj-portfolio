@@ -56,7 +56,7 @@
 </div>
 
 <!-- ================= MOBILE MENU ================= -->
-<div id="mobileMenu" class="lg:hidden fixed inset-0 bg-slate-950/95 backdrop-blur hidden z-40 p-6">
+<div id="mobileMenu" class="lg:hidden fixed inset-0 bg-slate-950/95 backdrop-blur z-40 p-6">
   <div class="flex flex-col gap-4 mt-16 text-lg">
     <a href="#home" class="mobile-link">Home</a>
     <a href="#about" class="mobile-link">About</a>
@@ -155,7 +155,7 @@
         <h2 class="text-3xl font-bold mb-6 text-blue-400">My Profile</h2>
         <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
           <img src="./assets/profile.jpg" alt="Pankaj Professional Photo" class="w-64 h-64 mx-auto rounded-2xl object-cover border-2 border-blue-500" />
-          <p class="text-sm text-slate-400 mt-4">Replace this image with your professional photo</p>
+          
         </div>
       </div>
 
@@ -173,7 +173,7 @@
             Download Resume
           </a>
 
-          <p class="text-xs text-slate-500 mt-4">Place your resume PDF inside the assets folder</p>
+          
         </div>
       </div>
 
@@ -415,12 +415,14 @@
     if (menuBtn && mobileMenu) {
       menuBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('show');
+        mobileMenu.classList.toggle('hidden');
       });
     }
 
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
         if (mobileMenu) mobileMenu.classList.remove('show');
+        mobileMenu.classList.add('hidden');
       });
     });
 
