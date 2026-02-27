@@ -21,34 +21,58 @@
       color: white;
     }
 
-    .skill-bar {
-      transition: width 1.5s ease-in-out;
-    }
+    /* ===== Premium Animations ===== */
+    .skill-bar { width:0; transition: width 1.6s ease-in-out; }
 
-    .sidebar {
-      backdrop-filter: blur(10px);
-    }
+    .project-card{ transition: all .35s ease; position:relative; }
+    .project-card:hover{ transform: translateY(-8px) scale(1.02); box-shadow:0 20px 40px rgba(59,130,246,.25); }
 
-    .typing::after {
-      content: '|';
-      animation: blink 1s infinite;
-    }
+    .btn-glow{ transition: all .25s ease; }
+    .btn-glow:hover{ transform: scale(1.05); box-shadow:0 0 18px rgba(99,102,241,.6); }
 
-    @keyframes blink {
-      0%, 50%, 100% { opacity: 1; }
-      25%, 75% { opacity: 0; }
-    }
+    .profile-hover{ transition: all .3s ease; }
+    .profile-hover:hover{ transform: scale(1.08); box-shadow:0 0 20px rgba(59,130,246,.7); }
+
+    #mobileMenu{ transition: all .35s ease; transform: translateX(100%); }
+    #mobileMenu.show{ transform: translateX(0); }
+
+    .typing::after { content: '|'; animation: blink 1s infinite; }
+    @keyframes blink { 0%,50%,100%{opacity:1} 25%,75%{opacity:0} }
   </style>
 </head>
 
 <body class="bg-slate-950 text-slate-200">
+
+<!-- ================= MOBILE TOP BAR ================= -->
+<div class="lg:hidden fixed top-0 left-0 right-0 bg-slate-900 border-b border-slate-800 z-50 flex items-center justify-between p-4">
+  <div class="flex items-center gap-3">
+    <!-- Clickable Profile Photo (links to resume) -->
+    <a href="./assets/Pankaj_Resume.pdf" download="Pankaj_Resume.pdf" target="_blank" class="block">
+      <img src="./assets/profile.jpg" alt="Pankaj" class="w-10 h-10 rounded-full border-2 border-blue-500 object-cover" />
+    </a>
+    <h1 class="font-bold text-lg">Pankaj</h1>
+  </div>
+  <button id="menuBtn" class="text-blue-400 font-semibold">Menu</button>
+</div>
+
+<!-- ================= MOBILE MENU ================= -->
+<div id="mobileMenu" class="lg:hidden fixed inset-0 bg-slate-950/95 backdrop-blur hidden z-40 p-6">
+  <div class="flex flex-col gap-4 mt-16 text-lg">
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#resume" class="mobile-link">Resume</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+</div>
 
 <!-- ================= SIDEBAR ================= -->
 <aside class="sidebar fixed left-0 top-0 h-full w-72 bg-slate-900/90 border-r border-slate-800 p-6 hidden lg:flex flex-col">
 
   <!-- Profile -->
   <div class="text-center">
-    <img src="https://via.placeholder.com/150" alt="Pankaj" class="w-32 h-32 mx-auto rounded-full border-4 border-blue-500 shadow-lg" />
+    <img src="./assets/profile.jpg" alt="Pankaj" class="w-32 h-32 mx-auto rounded-full border-4 border-blue-500 shadow-lg profile-hover" />
     <h1 class="text-2xl font-bold mt-4">Pankaj</h1>
     <p class="text-sm text-blue-400">Data Science Student | ML Enthusiast</p>
     <p class="text-xs text-slate-400 mt-2">Turning data into powerful insights</p>
@@ -130,7 +154,7 @@
       <div class="text-center">
         <h2 class="text-3xl font-bold mb-6 text-blue-400">My Profile</h2>
         <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-          <img src="https://via.placeholder.com/300x300" alt="Pankaj Professional Photo" class="w-64 h-64 mx-auto rounded-2xl object-cover border-2 border-blue-500" />
+          <img src="./assets/profile.jpg" alt="Pankaj Professional Photo" class="w-64 h-64 mx-auto rounded-2xl object-cover border-2 border-blue-500" />
           <p class="text-sm text-slate-400 mt-4">Replace this image with your professional photo</p>
         </div>
       </div>
@@ -163,19 +187,40 @@
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
+        <!-- Project 1 -->
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
           <h3 class="text-xl font-semibold mb-2">Animal Breed Prediction</h3>
-          <p class="text-slate-400 text-sm">Machine learning model that predicts animal breeds using image data.</p>
+          <p class="text-slate-400 text-sm mb-4">
+            End-to-end machine learning project that classifies animal breeds from images. Built using Python, data preprocessing, feature extraction, and model training with Scikit-learn. Includes data cleaning, model evaluation, and performance optimization for real-world accuracy.
+          </p>
+          <div class="mt-auto flex gap-3 flex-wrap">
+            <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
+            <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
+          </div>
         </div>
 
-        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
-          <h3 class="text-xl font-semibold mb-2">Nexora E-commerce</h3>
-          <p class="text-slate-400 text-sm">Full-stack Amazon-like e-commerce platform with authentication and payments.</p>
+        <!-- Project 2 -->
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
+          <h3 class="text-xl font-semibold mb-2">Nexora E-commerce Platform</h3>
+          <p class="text-slate-400 text-sm mb-4">
+            Full-stack Amazon-like e-commerce website featuring authentication, product listings, cart system, and payment integration. Designed with modern responsive UI and scalable backend logic to simulate real production-level workflows.
+          </p>
+          <div class="mt-auto flex gap-3 flex-wrap">
+            <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
+            <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
+          </div>
         </div>
 
-        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
+        <!-- Project 3 -->
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
           <h3 class="text-xl font-semibold mb-2">Data Analysis Dashboard</h3>
-          <p class="text-slate-400 text-sm">Interactive dashboard built using Python and visualization tools.</p>
+          <p class="text-slate-400 text-sm mb-4">
+            Interactive data analytics dashboard built using Python and visualization tools. Performs exploratory data analysis, generates business insights, and presents them through clean visual storytelling using Matplotlib, Power BI, and Tableau concepts.
+          </p>
+          <div class="mt-auto flex gap-3 flex-wrap">
+            <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
+            <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
+          </div>
         </div>
 
       </div>
@@ -188,9 +233,46 @@
       <h2 class="text-3xl font-bold mb-10 text-blue-400">Certificates</h2>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-slate-800 p-6 rounded-xl">Meta Machine Learning & AI Certificate</div>
-        <div class="bg-slate-800 p-6 rounded-xl">Google Machine Learning Certificate</div>
+
+        <!-- Certificate 1 -->
+        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Meta Machine Learning & AI Certificate</h3>
+            <p class="text-xs text-slate-400">Meta Professional Certification</p>
+          </div>
+          <a href="./certificates/meta_ml_certificate.pdf" target="_blank"
+             class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">
+            View
+          </a>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold">Google Machine Learning Certificate</h3>
+            <p class="text-xs text-slate-400">Google Certification</p>
+          </div>
+          <a href="./certificates/google_ml_certificate.pdf" target="_blank"
+             class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">
+            View
+          </a>
+        </div>
+
       </div>
+
+      <p class="text-xs text-slate-500 mt-6">
+        Place your certificate PDFs inside the <strong>certificates</strong> folder.
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section id="stats" class="py-16 px-8 bg-slate-900">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div><h3 class="text-3xl font-bold text-blue-400 counter" data-target="3">0</h3><p class="text-sm text-slate-400">Projects</p></div>
+      <div><h3 class="text-3xl font-bold text-blue-400 counter" data-target="2">0</h3><p class="text-sm text-slate-400">Certificates</p></div>
+      <div><h3 class="text-3xl font-bold text-blue-400 counter" data-target="100">0</h3><p class="text-sm text-slate-400">Days Discipline</p></div>
+      <div><h3 class="text-3xl font-bold text-blue-400 counter" data-target="500">0</h3><p class="text-sm text-slate-400">Hours Coding</p></div>
     </div>
   </section>
 
@@ -215,7 +297,7 @@
           </div>
         </div>
 
-        <!-- Tools -->
+        <!-- Data Science & Tools -->
         <div>
           <h3 class="font-semibold mb-4">Data Science & Tools</h3>
           <div class="mb-3">Pandas / NumPy
@@ -226,6 +308,34 @@
           </div>
           <div class="mb-3">Power BI / Tableau
             <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-indigo-500 h-2 rounded" style="width:70%"></div></div>
+          </div>
+        </div>
+
+        <!-- Mathematics & Statistics -->
+        <div>
+          <h3 class="font-semibold mb-4">Mathematics & Statistics</h3>
+          <div class="mb-3">Statistics
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-emerald-500 h-2 rounded" style="width:80%"></div></div>
+          </div>
+          <div class="mb-3">Linear Algebra
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-emerald-500 h-2 rounded" style="width:75%"></div></div>
+          </div>
+          <div class="mb-3">Probability
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-emerald-500 h-2 rounded" style="width:78%"></div></div>
+          </div>
+        </div>
+
+        <!-- Developer Tools -->
+        <div>
+          <h3 class="font-semibold mb-4">Developer Tools</h3>
+          <div class="mb-3">Git & GitHub
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-purple-500 h-2 rounded" style="width:75%"></div></div>
+          </div>
+          <div class="mb-3">VS Code
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-purple-500 h-2 rounded" style="width:85%"></div></div>
+          </div>
+          <div class="mb-3">Jupyter Notebook
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-purple-500 h-2 rounded" style="width:80%"></div></div>
           </div>
         </div>
 
@@ -247,51 +357,87 @@
 
 <!-- ================= JS ================= -->
 <script>
-  // Typing effect
-  const roles = [
-    "Data Science Student",
-    "Machine Learning Enthusiast",
-    "Future AI Engineer",
-    "Python Developer"
-  ];
+  document.addEventListener('DOMContentLoaded', () => {
 
-  let i = 0, j = 0, current = '', isDeleting = false;
-  const typingEl = document.getElementById('typing');
+    // ================= TYPING EFFECT =================
+    const roles = [
+      "Data Science Student",
+      "Machine Learning Enthusiast",
+      "Future AI Engineer",
+      "Python Developer"
+    ];
 
-  function type() {
-    current = roles[i];
+    let i = 0, j = 0, current = '', isDeleting = false;
+    const typingEl = document.getElementById('typing');
 
-    if (!isDeleting) {
-      typingEl.textContent = current.substring(0, j++);
-      if (j > current.length + 5) isDeleting = true;
-    } else {
-      typingEl.textContent = current.substring(0, j--);
-      if (j === 0) {
-        isDeleting = false;
-        i = (i + 1) % roles.length;
+    function type() {
+      if (!typingEl) return; // safety check
+      current = roles[i];
+
+      if (!isDeleting) {
+        typingEl.textContent = current.substring(0, j++);
+        if (j > current.length + 5) isDeleting = true;
+      } else {
+        typingEl.textContent = current.substring(0, j--);
+        if (j === 0) {
+          isDeleting = false;
+          i = (i + 1) % roles.length;
+        }
       }
+      setTimeout(type, isDeleting ? 50 : 100);
     }
-    setTimeout(type, isDeleting ? 50 : 100);
-  }
-  type();
+    type();
 
-  // Active nav highlight
-  const sections = document.querySelectorAll('section');
-  const navLinks = document.querySelectorAll('.nav-link');
+    // ================= ACTIVE NAV =================
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-  window.addEventListener('scroll', () => {
-    let currentSection = '';
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 200;
-      if (scrollY >= sectionTop) currentSection = section.getAttribute('id');
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 200;
+        if (window.scrollY >= sectionTop) currentSection = section.getAttribute('id');
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.classList.add('active');
+        }
+      });
     });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + currentSection) {
-        link.classList.add('active');
-      }
+    // ================= MOBILE MENU =================
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('show');
+      });
+    }
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu) mobileMenu.classList.remove('show');
+      });
     });
+
+    // ================= SCROLL REVEAL =================
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100','translate-y-0');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('section').forEach(sec => {
+      sec.classList.add('opacity-0','translate-y-6','transition','duration-700');
+      observer.observe(sec);
+    });
+
   });
 </script>
 
