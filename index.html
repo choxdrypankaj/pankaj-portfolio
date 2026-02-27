@@ -16,29 +16,38 @@
     body { font-family: 'Poppins', sans-serif; }
     html { scroll-behavior: smooth; }
 
+    /* Navbar blur on scroll */
+    .nav-blur { backdrop-filter: blur(10px); background: rgba(15,23,42,0.85); }
+
     .nav-link.active {
       background: linear-gradient(90deg, #3b82f6, #6366f1);
       color: white;
     }
 
-    /* ===== Premium Animations ===== */
+    /* Smooth skill animation */
     .skill-bar { width:0; transition: width 1.6s ease-in-out; }
 
+    /* Project hover */
     .project-card{ transition: all .35s ease; position:relative; }
-    .project-card:hover{ transform: translateY(-8px) scale(1.02); box-shadow:0 20px 40px rgba(59,130,246,.25); }
+    .project-card:hover{ transform: translateY(-6px); box-shadow:0 18px 35px rgba(0,0,0,.35); }
 
+    /* Button polish */
     .btn-glow{ transition: all .25s ease; }
-    .btn-glow:hover{ transform: scale(1.05); box-shadow:0 0 18px rgba(99,102,241,.6); }
+    .btn-glow:hover{ transform: translateY(-1px); box-shadow:0 6px 18px rgba(59,130,246,.35); }
 
     .profile-hover{ transition: all .3s ease; }
-    .profile-hover:hover{ transform: scale(1.08); box-shadow:0 0 20px rgba(59,130,246,.7); }
+    .profile-hover:hover{ transform: scale(1.05); }
 
-    #mobileMenu{ transition: all .35s ease; transform: translateX(100%); pointer-events:none; }
-    #mobileMenu.show{ transform: translateX(0);
-    #mobileMenu.show{ transform: translateX(0); }
+    /* Mobile menu slide from LEFT */
+    #mobileMenu{ transition: transform .35s ease; transform: translateX(-100%); pointer-events:none; }
+    #mobileMenu.show{ transform: translateX(0); pointer-events:auto; }
 
     .typing::after { content: '|'; animation: blink 1s infinite; }
     @keyframes blink { 0%,50%,100%{opacity:1} 25%,75%{opacity:0} }
+
+    /* Certificate hover */
+    .cert-card{ transition:.25s ease; }
+    .cert-card:hover{ transform:scale(1.02); }
   </style>
 </head>
 
@@ -120,7 +129,10 @@
     <p class="text-sm text-blue-400">Data Science Student | ML Enthusiast</p>
     <p class="text-xs text-slate-400 mt-2">Turning data into powerful insights</p>
 
-    <a href="./assets/Pankaj_Resume.pdf" download="Pankaj_Resume.pdf" target="_blank" class="mt-4 inline-block bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2 rounded-lg font-medium hover:scale-105 transition">Download Resume</a>
+    <div class="mt-4 flex flex-col gap-2 items-center">
+      <a href="./assets/Pankaj_Resume.pdf" target="_blank" class="px-5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm btn-glow">👀 View Resume</a>
+      <a href="./assets/Pankaj_Resume.pdf" download="Pankaj_Resume.pdf" class="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 text-sm font-medium btn-glow">📄 Download Resume</a>
+    </div>
 
     <!-- Socials -->
     <div class="flex justify-center gap-4 mt-5">
@@ -148,8 +160,9 @@
   <!-- HERO -->
   <section id="home" class="min-h-screen flex items-center justify-center p-8">
     <div class="max-w-4xl">
-      <h2 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-blue-400">Pankaj</span></h2>
-      <h3 class="text-2xl md:text-3xl text-indigo-400 mb-6 typing" id="typing"></h3>
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-blue-400">Pankaj Choudhary</span></h2>
+      <h3 class="text-2xl md:text-3xl text-indigo-400 mb-2">Aspiring Data Scientist | Machine Learning Enthusiast</h3>
+      <p class="text-slate-400 mb-6">Building intelligent solutions using Python, Machine Learning, and Data Analysis.</p>
 
       <p class="text-slate-300 leading-relaxed mb-6">
         I am a passionate Data Science student focused on Machine Learning, Artificial Intelligence, and real-world problem solving. I love transforming raw data into meaningful insights and building intelligent systems that create impact.
@@ -231,11 +244,12 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Project 1 -->
-        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col border border-slate-800">
           <h3 class="text-xl font-semibold mb-2">Animal Breed Prediction</h3>
           <p class="text-slate-400 text-sm mb-4">
             End-to-end machine learning project that classifies animal breeds from images. Built using Python, data preprocessing, feature extraction, and model training with Scikit-learn. Includes data cleaning, model evaluation, and performance optimization for real-world accuracy.
           </p>
+          <p class="text-xs text-slate-500 mb-3">Tech: Python • Machine Learning • Data Analysis</p>
           <div class="mt-auto flex gap-3 flex-wrap">
             <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
             <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
@@ -243,11 +257,12 @@
         </div>
 
         <!-- Project 2 -->
-        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col border border-slate-800">
           <h3 class="text-xl font-semibold mb-2">Nexora E-commerce Platform</h3>
           <p class="text-slate-400 text-sm mb-4">
             Full-stack Amazon-like e-commerce website featuring authentication, product listings, cart system, and payment integration. Designed with modern responsive UI and scalable backend logic to simulate real production-level workflows.
           </p>
+          <p class="text-xs text-slate-500 mb-3">Tech: Python • Machine Learning • Data Analysis</p>
           <div class="mt-auto flex gap-3 flex-wrap">
             <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
             <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
@@ -255,11 +270,12 @@
         </div>
 
         <!-- Project 3 -->
-        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col">
+        <div class="bg-slate-900 p-6 rounded-2xl project-card flex flex-col border border-slate-800">
           <h3 class="text-xl font-semibold mb-2">Data Analysis Dashboard</h3>
           <p class="text-slate-400 text-sm mb-4">
             Interactive data analytics dashboard built using Python and visualization tools. Performs exploratory data analysis, generates business insights, and presents them through clean visual storytelling using Matplotlib, Power BI, and Tableau concepts.
           </p>
+          <p class="text-xs text-slate-500 mb-3">Tech: Python • Machine Learning • Data Analysis</p>
           <div class="mt-auto flex gap-3 flex-wrap">
             <a href="https://github.com/choxdrypankaj" target="_blank" class="text-xs bg-blue-600 px-3 py-1 rounded">GitHub</a>
             <a href="#" target="_blank" class="text-xs bg-red-600 px-3 py-1 rounded">YouTube</a>
@@ -278,25 +294,25 @@
       <div class="grid md:grid-cols-2 gap-6">
 
         <!-- Certificate 1 -->
-        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between">
+        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between cert-card">
           <div>
             <h3 class="font-semibold">Meta Machine Learning & AI Certificate</h3>
             <p class="text-xs text-slate-400">Meta Professional Certification</p>
           </div>
           <a href="./certificates/meta_ml_certificate.pdf" target="_blank"
-             class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">
+             class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 btn-glow">
             View
           </a>
         </div>
 
         <!-- Certificate 2 -->
-        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between">
+        <div class="bg-slate-800 p-6 rounded-xl flex items-center justify-between cert-card">
           <div>
             <h3 class="font-semibold">Google Machine Learning Certificate</h3>
             <p class="text-xs text-slate-400">Google Certification</p>
           </div>
           <a href="./certificates/google_ml_certificate.pdf" target="_blank"
-             class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">
+             class="bg-blue>
             View
           </a>
         </div>
