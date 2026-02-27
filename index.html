@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pankaj - Data Science Student | Machine Learning Enthusiast Portfolio" />
+  <title>Pankaj | Data Science Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    .nav-link.active {
+      background: linear-gradient(90deg, #3b82f6, #6366f1);
+      color: white;
+    }
+
+    .skill-bar {
+      transition: width 1.5s ease-in-out;
+    }
+
+    .sidebar {
+      backdrop-filter: blur(10px);
+    }
+
+    .typing::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar fixed left-0 top-0 h-full w-72 bg-slate-900/90 border-r border-slate-800 p-6 hidden lg:flex flex-col">
+
+  <!-- Profile -->
+  <div class="text-center">
+    <img src="https://via.placeholder.com/150" alt="Pankaj" class="w-32 h-32 mx-auto rounded-full border-4 border-blue-500 shadow-lg" />
+    <h1 class="text-2xl font-bold mt-4">Pankaj</h1>
+    <p class="text-sm text-blue-400">Data Science Student | ML Enthusiast</p>
+    <p class="text-xs text-slate-400 mt-2">Turning data into powerful insights</p>
+
+    <a href="./assets/Pankaj_Resume.pdf" download="Pankaj_Resume.pdf" target="_blank" class="mt-4 inline-block bg-gradient-to-r from-blue-500 to-indigo-600 px-5 py-2 rounded-lg font-medium hover:scale-105 transition">Download Resume</a>
+
+    <!-- Socials -->
+    <div class="flex justify-center gap-4 mt-5">
+      <a href="https://www.linkedin.com/in/choudhary-pankaj-14a039311" target="_blank" class="hover:text-blue-400">LinkedIn</a>
+      <a href="https://github.com/choxdrypankaj" target="_blank" class="hover:text-blue-400">GitHub</a>
+      <a href="mailto:chzpankajsihag@gmail.com" class="hover:text-blue-400">Email</a>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="mt-10 flex flex-col gap-2">
+    <a href="#home" class="nav-link px-4 py-2 rounded-lg">Home</a>
+    <a href="#about" class="nav-link px-4 py-2 rounded-lg">About Me</a>
+    <a href="#projects" class="nav-link px-4 py-2 rounded-lg">Projects</a>
+    <a href="#certificates" class="nav-link px-4 py-2 rounded-lg">Certificates</a>
+    <a href="#skills" class="nav-link px-4 py-2 rounded-lg">Skills</a>
+    <a href="#contact" class="nav-link px-4 py-2 rounded-lg">Contact</a>
+  </nav>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="lg:ml-72">
+
+  <!-- HERO -->
+  <section id="home" class="min-h-screen flex items-center justify-center p-8">
+    <div class="max-w-4xl">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="text-blue-400">Pankaj</span></h2>
+      <h3 class="text-2xl md:text-3xl text-indigo-400 mb-6 typing" id="typing"></h3>
+
+      <p class="text-slate-300 leading-relaxed mb-6">
+        I am a passionate Data Science student focused on Machine Learning, Artificial Intelligence, and real-world problem solving. I love transforming raw data into meaningful insights and building intelligent systems that create impact.
+      </p>
+
+      <div class="flex gap-4 flex-wrap">
+        <a href="#projects" class="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-lg font-semibold">View Projects</a>
+        <a href="#contact" class="border border-blue-500 px-6 py-3 rounded-lg font-semibold hover:bg-blue-500">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+    <!-- ABOUT -->
+  <section id="about" class="py-20 px-8 bg-slate-900">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6 text-blue-400">About Me</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Hello, I’m <strong>Pankaj</strong>, a dedicated and growth-driven Data Science student with a strong passion for transforming raw data into meaningful insights. Currently pursuing my Bachelor’s degree in Data Science from <strong>Choudhary Devi Lal University, Sirsa</strong>, I am on a focused journey to build a high-impact career in the fields of Data Science, Machine Learning, and Artificial Intelligence.
+        <br><br>
+        From the beginning of my academic journey, I have been deeply curious about how data can influence decisions and solve real-world problems. This curiosity gradually evolved into a serious commitment to mastering data analytics, statistical thinking, and machine learning techniques. I believe that in today’s data-driven world, the ability to extract actionable intelligence from data is one of the most powerful skills anyone can develop.
+        <br><br>
+        My technical foundation primarily revolves around <strong>Python, SQL, and JavaScript</strong>, along with essential data science libraries such as <strong>Pandas, NumPy, and Scikit-learn</strong>. I actively work on strengthening my understanding of data preprocessing, exploratory data analysis, model building, and performance evaluation. Alongside this, I have been developing skills in data visualization using tools like <strong>Power BI, Tableau, and Matplotlib</strong>, because I strongly believe that insights are only valuable when they can be clearly communicated.
+        <br><br>
+        One of my key projects includes building an <strong>Animal Breed Prediction Model</strong>, where I applied machine learning techniques to classify animal breeds using image data. This project helped me understand the practical challenges of working with real datasets, including data cleaning, feature extraction, and model optimization. Additionally, I have been working on <strong>Nexora</strong>, an Amazon-like full-stack e-commerce platform, which reflects my interest in combining data intelligence with scalable web applications.
+        <br><br>
+        Beyond technical skills, I am highly focused on personal discipline and continuous self-improvement. Over the past months, I have been consistently working on building strong habits — including regular gym workouts, focused study sessions, and maintaining a structured daily routine. I believe that long-term success in tech is not just about intelligence but about <strong>consistency, discipline, and mental resilience</strong>.
+        <br><br>
+        I am also actively building my professional presence by sharing my learning journey and insights on LinkedIn. My goal is to document my growth publicly, connect with like-minded professionals, and contribute to the data science community. I strongly believe in learning in public and improving through real-world feedback.
+        <br><br>
+        At this stage of my career, my primary focus areas include strengthening core machine learning fundamentals, building end-to-end data science projects, improving analytical thinking, gaining hands-on experience with real datasets, and preparing for entry-level Data Science and ML roles.
+        <br><br>
+        My long-term vision is to become a <strong>top-tier Data Scientist and Machine Learning Engineer</strong> who builds intelligent systems that create real business and societal impact. Currently, I am actively seeking internship opportunities, entry-level roles, and collaborative projects where I can apply my skills, learn from experienced professionals, and grow in a high-performance environment.
+        <br><br>
+        If you are looking for a motivated, disciplined, and fast-learning Data Science enthusiast who is hungry to grow and contribute, I would be excited to connect and collaborate. Let’s build something impactful with data.
+      </p>
+    </div>
+  </section>
+
+  <!-- RESUME & PHOTO -->
+  <section id="resume" class="py-20 px-8 bg-slate-950">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      
+      <!-- Photo Upload Area -->
+      <div class="text-center">
+        <h2 class="text-3xl font-bold mb-6 text-blue-400">My Profile</h2>
+        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+          <img src="https://via.placeholder.com/300x300" alt="Pankaj Professional Photo" class="w-64 h-64 mx-auto rounded-2xl object-cover border-2 border-blue-500" />
+          <p class="text-sm text-slate-400 mt-4">Replace this image with your professional photo</p>
+        </div>
+      </div>
+
+      <!-- Resume Area -->
+      <div>
+        <h2 class="text-3xl font-bold mb-6 text-blue-400">My Resume</h2>
+        <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800">
+          <p class="text-slate-300 mb-6">
+            Download my latest resume to learn more about my skills, projects, and experience in Data Science and Machine Learning.
+          </p>
+
+          <!-- Resume Button -->
+          <a href="./assets/Pankaj_Resume.pdf" download="Pankaj_Resume.pdf" target="_blank"
+             class="inline-block bg-gradient-to-r from-blue-500 to-indigo-600 px-8 py-3 rounded-lg font-semibold hover:scale-105 transition">
+            Download Resume
+          </a>
+
+          <p class="text-xs text-slate-500 mt-4">Place your resume PDF inside the assets folder</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-20 px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-10 text-blue-400">Projects</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
+          <h3 class="text-xl font-semibold mb-2">Animal Breed Prediction</h3>
+          <p class="text-slate-400 text-sm">Machine learning model that predicts animal breeds using image data.</p>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
+          <h3 class="text-xl font-semibold mb-2">Nexora E-commerce</h3>
+          <p class="text-slate-400 text-sm">Full-stack Amazon-like e-commerce platform with authentication and payments.</p>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl hover:scale-105 transition">
+          <h3 class="text-xl font-semibold mb-2">Data Analysis Dashboard</h3>
+          <p class="text-slate-400 text-sm">Interactive dashboard built using Python and visualization tools.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="py-20 px-8 bg-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-10 text-blue-400">Certificates</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-slate-800 p-6 rounded-xl">Meta Machine Learning & AI Certificate</div>
+        <div class="bg-slate-800 p-6 rounded-xl">Google Machine Learning Certificate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-20 px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-10 text-blue-400">Skills</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Programming -->
+        <div>
+          <h3 class="font-semibold mb-4">Programming</h3>
+          <div class="mb-3">Python
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-blue-500 h-2 rounded" style="width:90%"></div></div>
+          </div>
+          <div class="mb-3">SQL
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-blue-500 h-2 rounded" style="width:80%"></div></div>
+          </div>
+          <div class="mb-3">JavaScript
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-blue-500 h-2 rounded" style="width:70%"></div></div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div>
+          <h3 class="font-semibold mb-4">Data Science & Tools</h3>
+          <div class="mb-3">Pandas / NumPy
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-indigo-500 h-2 rounded" style="width:85%"></div></div>
+          </div>
+          <div class="mb-3">Scikit-learn
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-indigo-500 h-2 rounded" style="width:75%"></div></div>
+          </div>
+          <div class="mb-3">Power BI / Tableau
+            <div class="bg-slate-800 h-2 rounded"><div class="skill-bar bg-indigo-500 h-2 rounded" style="width:70%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20 px-8 bg-slate-900">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6 text-blue-400">Contact Me</h2>
+      <p class="text-slate-400 mb-6">Open to internships, collaborations, and data science opportunities.</p>
+
+      <a href="mailto:chzpankajsihag@gmail.com" class="bg-blue-500 px-8 py-3 rounded-lg font-semibold hover:bg-blue-600">Send Email</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= JS ================= -->
+<script>
+  // Typing effect
+  const roles = [
+    "Data Science Student",
+    "Machine Learning Enthusiast",
+    "Future AI Engineer",
+    "Python Developer"
+  ];
+
+  let i = 0, j = 0, current = '', isDeleting = false;
+  const typingEl = document.getElementById('typing');
+
+  function type() {
+    current = roles[i];
+
+    if (!isDeleting) {
+      typingEl.textContent = current.substring(0, j++);
+      if (j > current.length + 5) isDeleting = true;
+    } else {
+      typingEl.textContent = current.substring(0, j--);
+      if (j === 0) {
+        isDeleting = false;
+        i = (i + 1) % roles.length;
+      }
+    }
+    setTimeout(type, isDeleting ? 50 : 100);
+  }
+  type();
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let currentSection = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (scrollY >= sectionTop) currentSection = section.getAttribute('id');
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + currentSection) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
